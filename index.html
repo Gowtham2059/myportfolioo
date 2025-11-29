@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gowtham Naik M — Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+         :root {
+            --bg: #0b0b0d;
+            --card: #101014;
+            --muted: #9aa0a6;
+            --accent: #00eaff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --radius: 12px;
+            --max-width: 1100px;
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, Arial;
+            background: var(--bg);
+            color: #e9eef1;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* --- NAV --- */
+        
+        header {
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 90;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        
+        .nav-wrap {
+            width: 100%;
+            max-width: var(--max-width);
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+        
+        .brand .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), #6af5ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #001;
+            font-weight: 800
+        }
+        
+        nav a {
+            color: var(--muted);
+            margin-left: 18px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px
+        }
+        
+        nav a:hover {
+            color: var(--accent)
+        }
+        /* --- HERO --- */
+        
+        .hero {
+            min-height: 78vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 24px 40px
+        }
+        
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 36px;
+            align-items: center
+        }
+        
+        .intro h1 {
+            font-size: 40px;
+            margin: 0 0 10px;
+            line-height: 1.05
+        }
+        
+        .intro h1 .accent {
+            color: var(--accent)
+        }
+        
+        .intro p {
+            color: var(--muted);
+            font-size: 16px;
+            margin: 0 0 18px;
+            max-width: 680px
+        }
+        
+        .cta {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+        
+        .btn {
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: #001;
+            box-shadow: 0 6px 30px rgba(0, 200, 255, 0.06)
+        }
+        
+        .btn-ghost {
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--muted)
+        }
+        /* --- PROFILE CARD --- */
+        
+        .profile-card {
+            background: linear-gradient(180deg, var(--card), rgba(255, 255, 255, 0.02));
+            border-radius: var(--radius);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: center;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.02)
+        }
+        
+        .profile-pic {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid rgba(0, 234, 255, 0.14)
+        }
+        
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+        
+        .profile-name {
+            font-weight: 700;
+            margin-top: 6px
+        }
+        
+        .profile-role {
+            color: var(--muted);
+            font-size: 14px
+        }
+        
+        .socials {
+            display: flex;
+            gap: 10px
+        }
+        
+        .socials a {
+            color: var(--muted);
+            font-size: 16px
+        }
+        
+        .socials a:hover {
+            color: var(--accent)
+        }
+        /* --- SECTIONS --- */
+        
+        section {
+            padding: 70px 0
+        }
+        
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 18px
+        }
+        /* Skills */
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px
+        }
+        
+        .skill {
+            background: var(--glass);
+            padding: 14px;
+            border-radius: 10px
+        }
+        
+        .skill .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px
+        }
+        
+        .bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            overflow: hidden
+        }
+        
+        .bar>i {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #6af5ff);
+            width: 60%
+        }
+        /* Projects */
+        
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px
+        }
+        
+        .project {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.02)
+        }
+        
+        .project h4 {
+            margin: 0 0 8px
+        }
+        
+        .project p {
+            color: var(--muted);
+            margin: 0 0 12px
+        }
+        
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+        
+        .tag {
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.02)
+        }
+        /* Experience / Education */
+        
+        .timeline {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px
+        }
+        
+        .timeline-item {
+            background: var(--card);
+            padding: 14px;
+            border-radius: 10px;
+            border-left: 4px solid rgba(0, 234, 255, 0.12)
+        }
+        
+        .timeline-item h5 {
+            margin: 0;
+            font-size: 16px
+        }
+        
+        .timeline-item p {
+            color: var(--muted);
+            margin: 6px 0 0
+        }
+        /* Biodata */
+        
+        .biodata table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: 10px;
+            overflow: hidden
+        }
+        
+        .biodata td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02)
+        }
+        
+        .biodata tr:last-child td {
+            border-bottom: 0
+        }
+        
+        .biodata td:first-child {
+            color: var(--muted);
+            width: 180px
+        }
+        /* Contact */
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 24px
+        }
+        
+        .form {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 12px
+        }
+        
+        .form label {
+            display: block;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 6px
+        }
+        
+        .form input,
+        .form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: transparent;
+            color: #e9eef1
+        }
+        
+        .form textarea {
+            min-height: 140px
+        }
+        
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--muted)
+        }
+        /* Responsive */
+        
+        @media (max-width:980px) {
+            .hero-grid {
+                grid-template-columns: 1fr
+            }
+            .contact-grid {
+                grid-template-columns: 1fr
+            }
+            .skills-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="nav-wrap">
+            <div class="brand">
+                <div class="logo">G</div>
+                <div>
+                    <div style="font-weight:700">Gowtham Naik M</div>
+                    <div style="font-size:12px; color:var(--muted)">Front-end developer</div>
+                </div>
+            </div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#biodata">Biodata</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main style="padding-top:92px">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="intro">
+                        <h1>Hi, I'm <span class="accent">Gowtham Naik M</span></h1>
+                        <p>I'm a front-end developer and AI enthusiast who builds polished, accessible web experiences and intelligent applications. I focus on fast, maintainable code and delightful user interactions.</p>
+                        <div class="cta">
+                            <a class="btn btn-primary" href="#contact"><i class="fa-solid fa-paper-plane"></i> Hire me</a>
+                            <a class="btn btn-ghost" href="assets/files/Kyatanaguoda v patil .pdf" download><i class="fa-solid fa-download"></i> Download CV</a>
+                        </div>
+
+                        <section id="about" style="margin-top:28px">
+                            <h3 class="section-title">About Me</h3>
+                            <p style="color:var(--muted); max-width:720px">I'm passionate about advancing the field of computer science and staying up-to-date on the latest technological advancements. I'm committed to leveraging my skills and knowledge to drive innovation and make a positive impact
+                                in the tech industry. Let's connect and explore opportunities for collaboration and growth!"</p>
+                        </section>
+                    </div>
+
+                    <aside>
+                        <div class="profile-card">
+                            <div class="profile-pic"><img src="https://media.licdn.com/dms/image/v2/D5603AQEXddV5sgu9Jw/profile-displayphoto-scale_200_200/B56ZitNXijG4AY-/0/1755252621459?e=1766016000&v=beta&t=aCWiQS80LdIdzU5kI-MWHzyTb0obwxDbwHiUKyqpO9I" alt="Gowtham Naik M"></div>
+                            <div class="profile-name">Gowtham Naik M </div>
+                            <div class="profile-role">Front-end Engineer </div>
+                            <div class="socials" style="margin-top:10px">
+                                <a href="#"><i class="fa-brands fa-github"></i></a>
+                                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                            </div>
+                        </div>
+
+                        <div style="height:18px"></div>
+
+                        <div class="card" style="text-align:left">
+                            <div style="font-weight:700">Quick info</div>
+                            <div style="color:var(--muted); margin-top:8px">Based in: India</div>
+                            <div style="color:var(--muted)">Availability: Open to work</div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="container">
+            <h3 class="section-title">Skills</h3>
+            <div class="skills-grid">
+                <div class="skill">
+                    <div class="meta"><strong>HTML &amp; CSS</strong><span>95%</span></div>
+                    <div class="bar"><i style="width:95%"></i></div>
+                </div>
+                <div class="skill">
+                    <div class="meta"><strong>JavaScript</strong><span>90%</span></div>
+                    <div class="bar"><i style="width:90%"></i></div>
+                </div>
+                <div class="skill">
+                    <div class="meta"><strong>React</strong><span>85%</span></div>
+                    <div class="bar"><i style="width:85%"></i></div>
+                </div>
+                <div class="skill">
+                    <div class="meta"><strong>Python / ML</strong><span>78%</span></div>
+                    <div class="bar"><i style="width:78%"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="container">
+            <h3 class="section-title">Selected Projects</h3>
+            <div class="projects">
+                <article class="project">
+                    <h4>AI Waste Management</h4>
+                    <p>Computer vision model detects waste types and feeds an optimization engine to schedule routes and pickups.</p>
+                    <div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">React</span></div>
+                </article>
+
+                <article class="project">
+                    <h4>Expense Tracker</h4>
+                    <p>Full-stack app to log daily expenses with categorization and insights dashboards.</p>
+                    <div class="tags"><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Chart.js</span></div>
+                </article>
+
+                <article class="project">
+                    <h4>Portfolio Website</h4>
+                    <p>Responsive single-file portfolio that highlights projects, skills and contact information.</p>
+                    <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience" class="container">
+            <h3 class="section-title">Experience</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h5>Front-end Developer — Cognifyz Technology<span style="float:right; color:var(--muted)">2023 - Present</span></h5>
+                    <p>Built performant interfaces and implemented accessible components used across the company's product line.</p>
+                </div>
+                <div class="timeline-item">
+                    <h5>Intern — AI Labs <span style="float:right; color:var(--muted)">2022 - 2023</span></h5>
+                    <p>Worked on dataset pipelines and prototype ML models for classification tasks.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education" class="container">
+            <h3 class="section-title">Education</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h5>BE — Computer Science <span style="float:right; color:var(--muted)">2023 - 2027</span></h5>
+                    <p>Maharaja institute of Technology Thandavapura</p>
+                </div>
+                <div class="timeline-item">
+                    <h5>Higher Secondary — Vasavi pu college Challakere<span style="float:right; color:var(--muted)">2019 - 2021</span></h5>
+                    <p>Specialized in Science stream.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BIODATA -->
+        <section id="biodata" class="container">
+            <h3 class="section-title">Bio-data</h3>
+            <div class="biodata">
+                <table>
+                    <tr>
+                        <td>Full Name</td>
+                        <td>Gowtham Naik M</td>
+                    </tr>
+                    <tr>
+                        <td>Date of Birth</td>
+                        <td>02 may 2005</td>
+                    </tr>
+                    <tr>
+                        <td>Gender</td>
+                        <td>Male</td>
+                    </tr>
+                    <tr>
+                        <td>Nationality</td>
+                        <td>Indian</td>
+                    </tr>
+                    <tr>
+                        <td>Languages</td>
+                        <td>English, Hindi, Telagu,Kannada</td>
+                    </tr>
+                    <tr>
+                        <td>Marital Status</td>
+                        <td>Single</td>
+                    </tr>
+                    <tr>
+                        <td>Address</td>
+                        <td>Bangaluru, Karnataka, India</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="container">
+            <h3 class="section-title">Contact</h3>
+            <div class="contact-grid">
+                <div>
+                    <div class="card">
+                        <strong>Get in touch</strong>
+                        <p style="color:var(--muted); margin-top:8px">Email: <a href="mailto:example@gmail.com">gowthamnaik598@gmail.com</a> <br> Phone: +91 8951812059</p>
+                        <div style="margin-top:12px">
+                            <a class="btn btn-ghost" href="#"><i class="fa-brands fa-github"></i> GitHub</a>
+                        </div>
+                    </div>
+
+                    <div style="height:12px"></div>
+
+                    <div class="card">
+                        <strong>Location</strong>
+                        <p style="color:var(--muted); margin-top:8px">Karnataka, India</p>
+                    </div>
+                </div>
+
+                <form class="form" id="contactForm">
+                    <label for="name">Gowtham Naik M</label>
+                    <input id="name" name="name" required />
+
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" required />
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+
+                    <div style="margin-top:12px; display:flex; gap:8px">
+                        <button class="btn btn-primary" type="submit">Send message</button>
+                        <button type="reset" class="btn btn-ghost">Reset</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="opacity:0.7">© 2025 Gowtham Naik M<a href="#biodata" style="color:var(--muted)">Bio-data</a></div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple contact form handler (opens mail client as fallback)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if (!name || !email || !message) {
+                alert('Please complete all fields');
+                return
+            }
+            const subject = encodeURIComponent('Portfolio contact from ' + name);
+            const body = encodeURIComponent('Name: ' + name + "\nEmail: " + email + "\n\n" + message);
+            window.location.href = `mailto:example@gmail.com?subject=${subject}&body=${body}`;
+        });
+    </script>
+</body>
+
+</html>
